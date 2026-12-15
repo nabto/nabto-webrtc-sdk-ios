@@ -240,7 +240,7 @@ class WebSocketConnection: NSObject, URLSessionDelegate, URLSessionWebSocketDele
 
     func sendError(_ channelId: String, _ error: SignalingError) {
         let routingMessage = RoutingMessage(
-            type: .message,
+            type: .error,
             channelId: channelId,
             error: RoutingMessageError(code: error.errorCode.stringValue, message: error.errorMessage)
         )
